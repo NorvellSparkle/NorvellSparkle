@@ -165,7 +165,7 @@
         const topics = [
             {
                 pattern: /\b(?:complaint|complain|unhappy|dissatisfied|refund|re-clean|redo|issue|problem)\b/i,
-                reply: "I’m sorry you’ve had a problem. Please email foyewole16@gmail.com with the details so the team can review it; they’ll decide any refund or re-clean."
+                reply: "I’m sorry you’ve had a problem. Please email info@norvellsparkle.co.uk with the details so the team can review it; they’ll decide any refund or re-clean."
             },
             {
                 pattern: /\b(?:price|prices|cost|costs|how much|pricing|quote|quotes|estimate)\b/i,
@@ -173,7 +173,7 @@
             },
             {
                 pattern: /\b(?:available|availability|area|areas|postcode|location|service area|cover my area)\b/i,
-                reply: "Availability depends on your area. Share your postcode in a quote request or email foyewole16@gmail.com to ask."
+                reply: "Availability depends on your area. Share your postcode in a quote request or email info@norvellsparkle.co.uk to ask."
             },
             {
                 pattern: /\b(?:book|booking|schedule|appointment|when|date)\b/i,
@@ -209,7 +209,7 @@
             },
             {
                 pattern: /\b(?:human|person|team|contact|email|talk|speak)\b/i,
-                reply: "You can reach the NorvellSparkle team at foyewole16@gmail.com, or share your cleaning needs through the quote form."
+                reply: "You can reach the NorvellSparkle team at info@norvellsparkle.co.uk, or share your cleaning needs through the quote form."
             }
         ];
         const replies = topics.filter((topic) => topic.pattern.test(message)).map((topic) => topic.reply);
@@ -217,9 +217,9 @@
         if (replies.length) return [...new Set(replies)].join("\n\n");
 
         const fallbackReplies = [
-            "I’m not certain about that, and I don’t want to guess. Ask me about cleaning options, quotes, extras, or availability—or email foyewole16@gmail.com for help.",
-            "I don’t have that detail to hand. The NorvellSparkle team can help at foyewole16@gmail.com. I can also answer questions about services, quote requests, and extras.",
-            "That’s not something I can confirm here. Try asking about a cleaning service, scheduling, or a quote; for anything else, reach the team at foyewole16@gmail.com."
+            "I’m not certain about that, and I don’t want to guess. Ask me about cleaning options, quotes, extras, or availability—or email info@norvellsparkle.co.uk for help.",
+            "I don’t have that detail to hand. The NorvellSparkle team can help at info@norvellsparkle.co.uk. I can also answer questions about services, quote requests, and extras.",
+            "That’s not something I can confirm here. Try asking about a cleaning service, scheduling, or a quote; for anything else, reach the team at info@norvellsparkle.co.uk."
         ];
         const reply = fallbackReplies[fallbackReplyIndex % fallbackReplies.length];
         fallbackReplyIndex += 1;

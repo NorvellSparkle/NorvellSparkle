@@ -50,7 +50,7 @@ test("sends the order details and returns the generated order ID only after acce
     assert.equal(response.status, 200);
     assert.match(result.orderId, /^NS-[0-9A-F-]{36}$/);
     assert.equal(emailRequest.url, "https://api.resend.com/emails");
-    assert.deepEqual(email.to, ["foyewole16@gmail.com"]);
+    assert.deepEqual(email.to, ["info@norvellsparkle.co.uk"]);
     assert.match(email.subject, new RegExp(result.orderId));
     assert.match(email.text, /Customer name: Sam Customer/);
     assert.match(email.text, /Service: Deep Cleaning/);

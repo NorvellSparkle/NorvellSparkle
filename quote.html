@@ -315,7 +315,7 @@
                     `Extras: ${extras.length ? extras.join(", ") : "None selected"}`,
                     `Additional details: ${String(formData.get("notes")).trim() || "None"}`
                 ].join("\r\n");
-                const recipient = "foyewole16@gmail.com";
+                const recipient = "info@norvellsparkle.co.uk";
                 const subject = "NorvellSparkle cleaning quote request";
                 const webmailQuery = new URLSearchParams({ to: recipient, subject, body: emailBody });
                 quoteGmailFallback.href = `https://mail.google.com/mail/?view=cm&fs=1&${webmailQuery}`;

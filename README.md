@@ -4,7 +4,7 @@
 
 The quote form is served by the Netlify Function at
 `/.netlify/functions/orders`. The function creates a reference ID and sends the
-quote details to `foyewole16@gmail.com` through Resend. A request is confirmed
+quote details to `info@norvellsparkle.co.uk` through Resend. A request is confirmed
 only after Resend accepts the email; requests are not stored in a database.
 
 To enable quote submissions:

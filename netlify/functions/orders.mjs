@@ -124,7 +124,7 @@ export default async (request) => {
             },
             body: JSON.stringify({
                 from,
-                to: ["foyewole16@gmail.com"],
+                to: ["info@norvellsparkle.co.uk"],
                 subject: `NorvellSparkle quote request: ${orderId}`,
                 text: emailText
             }),
