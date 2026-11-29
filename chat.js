@@ -28,7 +28,7 @@
                     <input id="chat-input" name="message" type="text" maxlength="2000" autocomplete="off" placeholder="Type your question…" required>
                     <button class="chat-send" type="submit">Send</button>
                 </form>
-                <p class="chat-disclaimer">This support assistant runs in your browser. For a quote, use <a href="quote.html#quote-form">Get a quote</a>.</p>
+                <p class="chat-disclaimer">This support assistant runs in your browser. To contact us, use <a href="contact.html">Contact us</a>.</p>
             </section>
             <button class="chat-toggle" type="button" aria-expanded="false" aria-controls="chat-panel">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 20l.9-4.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5Z"/></svg>
@@ -247,8 +247,8 @@
         quoteLink.href = details.quoteUrl;
         quoteLink.className = "chat-quote-suggestion";
         quoteLink.textContent = details.size || details.extras.length
-            ? `Get a quote${details.size ? ` · ${details.size}` : ""}${details.extras.length ? ` · ${details.extras.join(", ")}` : ""}`
-            : "Get a quote";
+            ? `Contact us${details.size ? ` · ${details.size}` : ""}${details.extras.length ? ` · ${details.extras.join(", ")}` : ""}`
+            : "Contact us";
         suggestions.append(quoteLink);
         suggestions.hidden = false;
     };
