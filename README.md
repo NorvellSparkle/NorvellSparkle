@@ -23,6 +23,18 @@ function.
 
 Do not put the Resend API key in client-side code.
 
+## Contact enquiry email setup
+
+The Contact Us form sends enquiries through the Netlify Function at
+`/.netlify/functions/contact` to `info@norvellsparkle.co.uk`. The submitted
+email address is used as the reply-to address, and the form confirms success
+only after Resend accepts the email.
+
+Deploy to Netlify and configure `RESEND_API_KEY` and `RESEND_FROM_EMAIL` for
+Functions, using a sender address or domain verified with Resend. Opening
+`contact.html` directly as a file or from a static-only server will not run the
+function.
+
 ## Customer support chat
 
 The website's support assistant runs in the browser and answers common
@@ -50,9 +62,9 @@ the browser's HTTP authentication cache.
 
 ## Local development
 
-The quote form requires Netlify Functions and the email variables described
-above. For local testing, copy `.env.example` to `.env`, add verified Resend
-sender credentials, run `npm install` once, then start `npm run dev` and open
-the forwarded Netlify Dev port (8888). `.env` is ignored by Git. The website
-and support assistant also work as static files, but static hosts do not run
-the quote submission function.
+The contact and quote forms require Netlify Functions and the email variables
+described above. For local testing, copy `.env.example` to `.env`, add verified
+Resend sender credentials, run `npm install` once, then start `npm run dev` and
+open the forwarded Netlify Dev port (8888). `.env` is ignored by Git. The
+website and support assistant also work as static files, but static hosts do
+not run the submission functions.
