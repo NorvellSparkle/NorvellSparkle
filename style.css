@@ -52,6 +52,50 @@ body {
     -webkit-font-smoothing: antialiased;
 }
 
+body:not(.admin-page) {
+    --ink: #183e31;
+    --teal: #a13d44;
+    --muted: #596b60;
+    --mint: #dfe9d7;
+    --mint-strong: #b7cdae;
+    --warm: #cca553;
+    --warm-soft: #fff6e5;
+    --silver: #c8ced4;
+    --silver-soft: #eef1f4;
+    --snow: #ffffff;
+    --canvas: #f7f5ed;
+    --surface: #ffffff;
+    --line: #d8dde1;
+    --soft: #f3f2e9;
+    background:
+        radial-gradient(circle at 12% 8%, rgba(223, 233, 215, .72), transparent 24rem),
+        radial-gradient(circle at 92% 18%, rgba(204, 165, 83, .12), transparent 24rem),
+        radial-gradient(circle at 48% 100%, rgba(200, 206, 212, .16), transparent 28rem),
+        linear-gradient(180deg, var(--snow) 0%, var(--canvas) 100%);
+}
+
+body:not(.admin-page)::after {
+    position: fixed;
+    inset: -260px 0 0;
+    z-index: 8;
+    background-image:
+        radial-gradient(2px 2px at 24px 32px, rgba(255, 255, 255, .92) 55%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 108px 86px, rgba(255, 255, 255, .82) 55%, transparent 100%),
+        radial-gradient(2px 2px at 174px 142px, rgba(255, 255, 255, .88) 55%, transparent 100%),
+        radial-gradient(1px 1px at 62px 204px, rgba(183, 205, 174, .72) 55%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 206px 218px, rgba(200, 206, 212, .9) 55%, transparent 100%);
+    background-repeat: repeat;
+    background-size: 240px 260px;
+    content: "";
+    opacity: .48;
+    pointer-events: none;
+    animation: christmas-snowfall 26s linear infinite;
+}
+
+@keyframes christmas-snowfall {
+    to { transform: translateY(260px); }
+}
+
 a { color: inherit; text-decoration: none; }
 a:focus-visible, summary:focus-visible, button:focus-visible { outline: 3px solid var(--teal); outline-offset: 4px; }
 img { display: block; max-width: 100%; }
@@ -103,6 +147,33 @@ svg { display: block; }
     text-transform: uppercase;
 }
 
+body:not(.admin-page) .topline {
+    position: relative;
+    padding-top: 16px;
+    border-bottom: 3px solid var(--warm);
+    background:
+        linear-gradient(90deg, rgba(161, 61, 68, .18), transparent 22%, transparent 78%, rgba(161, 61, 68, .18)),
+        var(--ink);
+}
+
+body:not(.admin-page) .topline::before {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 11px;
+    background:
+        radial-gradient(circle at 12px 5px, #c95054 0 3px, transparent 4px),
+        radial-gradient(circle at 36px 5px, #e5c46e 0 3px, transparent 4px),
+        radial-gradient(circle at 60px 5px, #8eae81 0 3px, transparent 4px),
+        radial-gradient(circle at 84px 5px, #e6eaed 0 3px, transparent 4px),
+        linear-gradient(180deg, transparent 4px, rgba(204, 165, 83, .72) 4px 5px, transparent 5px);
+    background-repeat: repeat-x;
+    background-size: 96px 11px;
+    content: "";
+    pointer-events: none;
+}
+
 header {
     position: sticky;
     top: 0;
@@ -135,6 +206,25 @@ header {
     border-radius: 9px;
     object-fit: contain;
     object-position: left center;
+}
+
+body:not(.admin-page) .brand,
+body:not(.admin-page) .footer-logo {
+    position: relative;
+}
+
+body:not(.admin-page) .brand::after,
+body:not(.admin-page) .footer-logo::after {
+    position: absolute;
+    top: -10px;
+    left: 14px;
+    z-index: 2;
+    width: 38px;
+    height: 29px;
+    background: url("assets/christmas-hat.svg") center / contain no-repeat;
+    content: "";
+    pointer-events: none;
+    transform: rotate(-12deg);
 }
 
 .nav-links {
@@ -293,6 +383,22 @@ header {
 .menu-toggle:hover { background: var(--mint); }
 .menu-toggle[aria-expanded="true"] { border-color: var(--teal); background: var(--ink); color: var(--surface); }
 
+body:not(.admin-page) .button-primary,
+body:not(.admin-page) .header-cta,
+body:not(.admin-page) .nav-quote {
+    border-color: var(--teal);
+    background: var(--teal);
+    color: var(--surface);
+}
+
+body:not(.admin-page) .button-primary:hover,
+body:not(.admin-page) .header-cta:hover,
+body:not(.admin-page) .nav-quote:hover {
+    border-color: #853238;
+    background: #853238;
+    color: #fffefa;
+}
+
 .hero {
     position: relative;
     overflow: hidden;
@@ -305,6 +411,15 @@ header {
     background-size: auto, 52px 52px, 52px 52px, auto;
 }
 
+body:not(.admin-page) .hero {
+    background:
+        radial-gradient(circle at 82% 18%, rgba(183, 205, 174, .52), transparent 23rem),
+        linear-gradient(rgba(24, 62, 49, .022) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(24, 62, 49, .022) 1px, transparent 1px),
+        linear-gradient(135deg, var(--snow) 0%, #f1f4e9 72%, var(--silver-soft) 100%);
+    background-size: auto, 52px 52px, 52px 52px, auto;
+}
+
 .hero::before {
     position: absolute;
     inset: 40px auto auto -100px;
@@ -314,6 +429,39 @@ header {
     background: rgba(168, 237, 207, 0.26);
     filter: blur(20px);
     content: "";
+}
+
+body:not(.admin-page) .hero::before {
+    background: rgba(183, 205, 174, .28);
+}
+
+body:not(.admin-page) .hero::after {
+    position: absolute;
+    top: 0;
+    right: clamp(22px, 5vw, 72px);
+    width: 245px;
+    height: 130px;
+    background:
+        linear-gradient(rgba(204, 165, 83, .65), rgba(204, 165, 83, .65)) 20% 0 / 1px 52px no-repeat,
+        linear-gradient(rgba(204, 165, 83, .65), rgba(204, 165, 83, .65)) 44% 0 / 1px 38px no-repeat,
+        linear-gradient(rgba(200, 206, 212, .9), rgba(200, 206, 212, .9)) 68% 0 / 1px 48px no-repeat,
+        linear-gradient(rgba(204, 165, 83, .65), rgba(204, 165, 83, .65)) 88% 0 / 1px 60px no-repeat,
+        radial-gradient(circle at 20% 48%, #a13d44 0 12px, #c75c5f 13px 14px, transparent 15px),
+        radial-gradient(circle at 44% 36%, #d7b85e 0 10px, #efda8f 11px 12px, transparent 13px),
+        radial-gradient(circle at 68% 44%, #c8ced4 0 11px, #ffffff 12px 13px, transparent 14px),
+        radial-gradient(circle at 88% 55%, #668b5b 0 13px, #8eae81 14px 15px, transparent 16px);
+    content: "";
+    pointer-events: none;
+}
+
+body:not(.admin-page) .hero-grid {
+    position: relative;
+    z-index: 1;
+}
+
+body:not(.admin-page) .hero-photo {
+    outline: 1px solid var(--silver);
+    outline-offset: 3px;
 }
 
 .hero-grid {
@@ -572,6 +720,11 @@ h1 em,
     background: var(--warm-soft);
 }
 
+body:not(.admin-page) .promise {
+    border-color: rgba(204, 165, 83, .35);
+    background: linear-gradient(90deg, #fff6e5, #fffefa 50%, #fff6e5);
+}
+
 .promise-inner {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -760,6 +913,124 @@ h1 em,
 .service-card:nth-child(2)::before { background: #78bcb0; }
 .service-card:nth-child(3)::before { background: #e1c77f; }
 .service-card:nth-child(4)::before { background: #9bc7bb; }
+
+body:not(.admin-page) .service-card {
+    background:
+        radial-gradient(circle at 100% 0, rgba(223, 233, 215, .62), transparent 170px),
+        var(--surface);
+}
+
+body:not(.admin-page) .service-card:nth-child(1)::before { background: #6f9c73; }
+body:not(.admin-page) .service-card:nth-child(2)::before { background: var(--teal); }
+body:not(.admin-page) .service-card:nth-child(3)::before { background: var(--warm); }
+body:not(.admin-page) .service-card:nth-child(4)::before { background: #6f9c73; }
+
+body:not(.admin-page) .contact-intro {
+    position: relative;
+    overflow: hidden;
+}
+
+body:not(.admin-page) .contact-intro::after {
+    position: absolute;
+    top: 20px;
+    right: clamp(20px, 6vw, 90px);
+    width: 140px;
+    height: 86px;
+    background:
+        linear-gradient(rgba(204, 165, 83, .55), rgba(204, 165, 83, .55)) 22% 0 / 1px 40px no-repeat,
+        linear-gradient(rgba(200, 206, 212, .9), rgba(200, 206, 212, .9)) 50% 0 / 1px 34px no-repeat,
+        linear-gradient(rgba(204, 165, 83, .55), rgba(204, 165, 83, .55)) 78% 0 / 1px 46px no-repeat,
+        radial-gradient(circle at 22% 48%, #a13d44 0 10px, #c75c5f 11px 12px, transparent 13px),
+        radial-gradient(circle at 50% 40%, #c8ced4 0 9px, #ffffff 10px 11px, transparent 12px),
+        radial-gradient(circle at 78% 56%, #668b5b 0 11px, #8eae81 12px 13px, transparent 14px);
+    content: "";
+    pointer-events: none;
+}
+
+body:not(.admin-page) .contact-intro .shell {
+    z-index: 1;
+}
+
+body:not(.admin-page) .pricing-section .section-heading {
+    position: relative;
+}
+
+body:not(.admin-page) .pricing-section .section-heading::after {
+    display: block;
+    width: 108px;
+    height: 14px;
+    margin: 20px auto 0;
+    background:
+        radial-gradient(circle at 10px 7px, #a13d44 0 4px, transparent 5px),
+        radial-gradient(circle at 39px 7px, #d7b85e 0 4px, transparent 5px),
+        radial-gradient(circle at 69px 7px, #c8ced4 0 4px, transparent 5px),
+        radial-gradient(circle at 99px 7px, #668b5b 0 4px, transparent 5px);
+    content: "";
+}
+
+body:not(.admin-page) .about-card {
+    position: relative;
+    overflow: hidden;
+}
+
+body:not(.admin-page) .about-card::after {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    width: 42px;
+    height: 38px;
+    background:
+        radial-gradient(circle at 46% 52%, #a13d44 0 3px, transparent 4px),
+        radial-gradient(circle at 62% 41%, #c75c5f 0 3px, transparent 4px),
+        radial-gradient(circle at 65% 64%, #a13d44 0 3px, transparent 4px),
+        radial-gradient(ellipse at 25% 68%, #6f9c73 0 27%, transparent 30%),
+        radial-gradient(ellipse at 36% 28%, #6f9c73 0 27%, transparent 30%),
+        radial-gradient(ellipse at 80% 32%, #6f9c73 0 26%, transparent 29%);
+    content: "";
+    opacity: .78;
+    pointer-events: none;
+}
+
+body:not(.admin-page) .site-footer {
+    position: relative;
+    border-top: 4px solid transparent;
+}
+
+body:not(.admin-page) .site-footer::before {
+    position: absolute;
+    top: -4px;
+    right: 0;
+    left: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #a13d44 0 20%, #d7b85e 20% 40%, #6f9c73 40% 60%, #c8ced4 60% 80%, #ffffff 80% 100%);
+    content: "";
+}
+
+body:not(.admin-page) .contact-intro,
+body:not(.admin-page) .service-detail {
+    background:
+        radial-gradient(circle at 88% 8%, rgba(183, 205, 174, .38), transparent 25rem),
+        linear-gradient(135deg, #fffefa, var(--canvas));
+}
+
+body:not(.admin-page) .contact-enquiry-section {
+    background:
+        radial-gradient(circle at 100% 0, rgba(204, 165, 83, .11), transparent 25rem),
+        var(--soft);
+}
+
+body:not(.admin-page) .service-detail-card {
+    background:
+        radial-gradient(circle at 100% 0, rgba(183, 205, 174, .52), transparent 34%),
+        var(--surface);
+}
+
+body:not(.admin-page) .pricing-section .comparison-card,
+body:not(.admin-page) .pricing-section .quote-builder {
+    background:
+        radial-gradient(circle at 100% 0, rgba(183, 205, 174, .3), transparent 180px),
+        var(--surface);
+}
 
 .service-card:hover {
     transform: translateY(-7px);
