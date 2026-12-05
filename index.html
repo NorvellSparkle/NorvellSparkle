@@ -103,6 +103,43 @@
             </div>
         </section>
 
+        <section class="christmas-countdown" id="christmas-countdown" aria-labelledby="christmas-countdown-title">
+            <div class="christmas-countdown-card shell">
+                <div class="christmas-garland" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+                <svg class="christmas-tree christmas-tree-left" viewBox="0 0 120 170" fill="none" aria-hidden="true">
+                    <path d="M60 16 42 45h11L34 70h16L25 99h70L70 70h16L67 45h11L60 16Z" fill="#6F9C73"/>
+                    <path d="M54 98h12v31H54z" fill="#A8794E"/>
+                    <path d="M60 34v38" stroke="#E8D79A" stroke-width="2" stroke-linecap="round"/>
+                    <circle cx="48" cy="61" r="4" fill="#C95054"/>
+                    <circle cx="70" cy="79" r="4" fill="#D7B85E"/>
+                    <circle cx="43" cy="91" r="4" fill="#C8CED4"/>
+                    <path d="m60 5 2.8 6.2L69 14l-6.2 2.8L60 23l-2.8-6.2L51 14l6.2-2.8L60 5Z" fill="#D7B85E"/>
+                </svg>
+                <svg class="christmas-gifts" viewBox="0 0 150 120" fill="none" aria-hidden="true">
+                    <path d="M26 56h49v42H26z" fill="#A13D44"/>
+                    <path d="M22 48h57v14H22z" fill="#C95054"/>
+                    <path d="M46 48h10v50H46z" fill="#E8D79A"/>
+                    <path d="M50 48c-20-2-22-20-10-20 9 0 10 12 10 20Zm2 0c20-2 22-20 10-20-9 0-10 12-10 20Z" fill="#D7B85E"/>
+                    <path d="M83 69h41v31H83z" fill="#668B5B"/>
+                    <path d="M79 62h49v12H79z" fill="#8EAE81"/>
+                    <path d="M100 62h8v38h-8z" fill="#C8CED4"/>
+                    <path d="M104 62c-16-2-17-15-8-15 7 0 8 9 8 15Zm2 0c16-2 17-15 8-15-7 0-8 9-8 15Z" fill="#fff"/>
+                </svg>
+                <div class="christmas-countdown-copy">
+                    <p class="eyebrow">A little festive sparkle</p>
+                    <h2 id="christmas-countdown-title">The countdown to <em>Christmas</em></h2>
+                    <p>Cosy up, enjoy the twinkle, and let the merry moments begin.</p>
+                </div>
+                <div class="christmas-timer" role="timer" aria-label="Countdown to Christmas">
+                    <div class="christmas-time-unit"><span id="christmas-days">--</span><small>Days</small></div>
+                    <div class="christmas-time-unit"><span id="christmas-hours">--</span><small>Hours</small></div>
+                    <div class="christmas-time-unit"><span id="christmas-minutes">--</span><small>Minutes</small></div>
+                    <div class="christmas-time-unit"><span id="christmas-seconds">--</span><small>Seconds</small></div>
+                </div>
+                <p class="christmas-countdown-note" id="christmas-countdown-note">Until Christmas Day</p>
+            </div>
+        </section>
+
         <section class="promise" aria-label="Our cleaning promises">
             <div class="promise-inner shell">
                 <div class="promise-item">
@@ -301,7 +338,7 @@
     </footer>
     <script>
         const revealTargets = document.querySelectorAll(
-            ".hero-content, .hero-visual, .promise-inner, .section-heading, .service-card, .process-card, .about-heading, .about-card, .faq-layout, .contact-card"
+            ".hero-content, .hero-visual, .christmas-countdown-card, .promise-inner, .section-heading, .service-card, .process-card, .about-heading, .about-card, .faq-layout, .contact-card"
         );
 
         if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -316,6 +353,49 @@
             }, { threshold: 0.12, rootMargin: "0px 0px -40px" });
             revealTargets.forEach((element) => revealObserver.observe(element));
         }
+
+        const christmasTimer = {
+            days: document.querySelector("#christmas-days"),
+            hours: document.querySelector("#christmas-hours"),
+            minutes: document.querySelector("#christmas-minutes"),
+            seconds: document.querySelector("#christmas-seconds")
+        };
+        const christmasNote = document.querySelector("#christmas-countdown-note");
+
+        function updateChristmasCountdown() {
+            const now = new Date();
+            let christmas = new Date(now.getFullYear(), 11, 25);
+            const nextDay = new Date(now.getFullYear(), 11, 26);
+
+            if (now >= nextDay) {
+                christmas = new Date(now.getFullYear() + 1, 11, 25);
+            }
+
+            if (now >= christmas) {
+                Object.values(christmasTimer).forEach((part) => {
+                    part.textContent = "00";
+                });
+                christmasNote.textContent = "Merry Christmas! Wishing you a sparkling day.";
+                return;
+            }
+
+            let remainingSeconds = Math.floor((christmas.getTime() - now.getTime()) / 1000);
+            const days = Math.floor(remainingSeconds / 86400);
+            remainingSeconds %= 86400;
+            const hours = Math.floor(remainingSeconds / 3600);
+            remainingSeconds %= 3600;
+            const minutes = Math.floor(remainingSeconds / 60);
+            const seconds = remainingSeconds % 60;
+
+            christmasTimer.days.textContent = String(days).padStart(2, "0");
+            christmasTimer.hours.textContent = String(hours).padStart(2, "0");
+            christmasTimer.minutes.textContent = String(minutes).padStart(2, "0");
+            christmasTimer.seconds.textContent = String(seconds).padStart(2, "0");
+            christmasNote.textContent = "Until Christmas Day";
+        }
+
+        updateChristmasCountdown();
+        window.setInterval(updateChristmasCountdown, 1000);
 
         const menuToggle = document.querySelector(".menu-toggle");
         const primaryNavigation = document.querySelector("#primary-navigation");

@@ -74,6 +74,24 @@ body:not(.admin-page) {
         linear-gradient(180deg, var(--snow) 0%, var(--canvas) 100%);
 }
 
+body:not(.admin-page)::before {
+    position: fixed;
+    top: 92px;
+    right: -5px;
+    bottom: 62px;
+    z-index: 9;
+    width: 34px;
+    background:
+        radial-gradient(circle at 18px 22px, #a13d44 0 5px, #c75c5f 6px 7px, transparent 8px),
+        radial-gradient(circle at 16px 64px, #d7b85e 0 5px, #efda8f 6px 7px, transparent 8px),
+        radial-gradient(circle at 20px 106px, #668b5b 0 6px, #8eae81 7px 9px, transparent 10px),
+        linear-gradient(#668b5b, #668b5b) 16px 0 / 3px 100% no-repeat;
+    background-repeat: no-repeat;
+    content: "";
+    opacity: .72;
+    pointer-events: none;
+}
+
 body:not(.admin-page)::after {
     position: fixed;
     inset: -260px 0 0;
@@ -172,6 +190,22 @@ body:not(.admin-page) .topline::before {
     background-size: 96px 11px;
     content: "";
     pointer-events: none;
+}
+
+body:not(.admin-page) .topline::after {
+    position: absolute;
+    right: 12px;
+    bottom: -28px;
+    z-index: 5;
+    width: 52px;
+    height: 52px;
+    border: 7px solid #f1f3f5;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle at 50% 50%, #c8ced4 0 6px, transparent 7px),
+        radial-gradient(circle at 50% 50%, #a13d44 0 13px, #c75c5f 14px 18px, transparent 19px);
+    box-shadow: 0 8px 18px rgba(24, 62, 49, .14);
+    content: "";
 }
 
 header {
@@ -521,6 +555,18 @@ h1 em,
     letter-spacing: -.045em;
 }
 
+body:not(.admin-page) h1 em,
+body:not(.admin-page) .section-heading h2 em,
+body:not(.admin-page) .why-copy h2 em,
+body:not(.admin-page) .pricing-layout h2 em,
+body:not(.admin-page) .about-heading h2 em,
+body:not(.admin-page) .contact-card h2 em,
+body:not(.admin-page) .contact-intro-copy h1 em,
+body:not(.admin-page) .contact-enquiry-copy h2 em {
+    color: #a13d44;
+    text-shadow: 0 2px 0 rgba(200, 206, 212, .55);
+}
+
 .hero-copy {
     max-width: 520px;
     margin-bottom: 27px;
@@ -722,7 +768,180 @@ h1 em,
 
 body:not(.admin-page) .promise {
     border-color: rgba(204, 165, 83, .35);
-    background: linear-gradient(90deg, #fff6e5, #fffefa 50%, #fff6e5);
+    background:
+        radial-gradient(circle at 16px 50%, #a13d44 0 3px, transparent 4px),
+        radial-gradient(circle at 38px 50%, #d7b85e 0 3px, transparent 4px),
+        radial-gradient(circle at 60px 50%, #668b5b 0 3px, transparent 4px),
+        linear-gradient(90deg, #fff6e5, #fffefa 50%, #fff6e5);
+    background-repeat: repeat-x, repeat-x, repeat-x, no-repeat;
+    background-size: 72px 100%, 72px 100%, 72px 100%, 100% 100%;
+    box-shadow: inset 0 1px 0 #d7b85e, inset 0 -1px 0 #d7b85e;
+}
+
+.christmas-countdown {
+    padding: clamp(42px, 6vw, 72px) 0;
+    background:
+        radial-gradient(circle at 12% 50%, rgba(255, 255, 255, .12), transparent 20rem),
+        radial-gradient(circle at 90% 50%, rgba(200, 206, 212, .16), transparent 22rem),
+        #183e31;
+}
+
+.christmas-countdown-card {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    overflow: hidden;
+    padding: clamp(38px, 5vw, 60px) clamp(22px, 5vw, 64px) 30px;
+    border: 1px solid rgba(255, 255, 255, .3);
+    border-radius: 28px;
+    background:
+        radial-gradient(circle at 50% 0, rgba(255, 255, 255, .15), transparent 25rem),
+        linear-gradient(135deg, #214b39, #15372e 72%, #263e3a);
+    box-shadow: 0 24px 60px rgba(13, 39, 31, .26), inset 0 0 0 5px rgba(255, 255, 255, .035);
+    color: #fff;
+    text-align: center;
+}
+
+.christmas-garland {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    display: flex;
+    height: 24px;
+    justify-content: space-around;
+    border-top: 2px solid rgba(215, 184, 94, .72);
+}
+
+.christmas-garland::before {
+    position: absolute;
+    top: -2px;
+    right: 0;
+    left: 0;
+    height: 22px;
+    border-top: 2px solid #d7b85e;
+    border-radius: 0 0 50% 50%;
+    content: "";
+}
+
+.christmas-garland span {
+    z-index: 1;
+    width: 10px;
+    height: 13px;
+    margin-top: 4px;
+    border: 1px solid rgba(255, 255, 255, .7);
+    border-radius: 50%;
+    background: #c95054;
+    box-shadow: 0 0 12px rgba(255, 236, 180, .58);
+}
+
+.christmas-garland span:nth-child(2n) { background: #e2c76f; }
+.christmas-garland span:nth-child(3n) { background: #c8ced4; }
+
+.christmas-tree,
+.christmas-gifts {
+    position: absolute;
+    z-index: 0;
+    width: clamp(76px, 10vw, 118px);
+    opacity: .9;
+    filter: drop-shadow(0 10px 12px rgba(0, 0, 0, .18));
+    pointer-events: none;
+}
+
+.christmas-tree-left {
+    bottom: 8px;
+    left: clamp(4px, 4vw, 42px);
+}
+
+.christmas-gifts {
+    right: clamp(4px, 4vw, 42px);
+    bottom: 8px;
+    width: clamp(88px, 12vw, 145px);
+}
+
+.christmas-countdown-copy,
+.christmas-timer,
+.christmas-countdown-note {
+    position: relative;
+    z-index: 1;
+}
+
+.christmas-countdown-copy {
+    max-width: 620px;
+}
+
+.christmas-countdown-copy .eyebrow {
+    justify-content: center;
+    margin-bottom: 12px;
+    color: #e8d79a;
+}
+
+.christmas-countdown-copy .eyebrow::before {
+    background: #e8d79a;
+}
+
+.christmas-countdown-copy h2 {
+    margin-bottom: 12px;
+    color: #fff;
+    font: 800 clamp(30px, 4.5vw, 50px)/1.08 var(--display);
+    letter-spacing: -.055em;
+    text-wrap: balance;
+}
+
+.christmas-countdown-copy h2 em {
+    color: #e8d79a;
+    font-family: var(--serif);
+    font-weight: 400;
+}
+
+.christmas-countdown-copy > p:last-child {
+    margin-bottom: 24px;
+    color: rgba(255, 255, 255, .78);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.christmas-timer {
+    display: grid;
+    width: min(100%, 590px);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.christmas-time-unit {
+    display: grid;
+    min-height: 92px;
+    align-content: center;
+    gap: 5px;
+    border: 1px solid rgba(255, 255, 255, .32);
+    border-radius: 16px;
+    background: linear-gradient(145deg, rgba(255, 255, 255, .15), rgba(255, 255, 255, .07));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), 0 8px 18px rgba(0, 0, 0, .1);
+    backdrop-filter: blur(5px);
+}
+
+.christmas-time-unit span {
+    color: #fff;
+    font: 800 clamp(28px, 4vw, 42px)/1 var(--display);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -.04em;
+}
+
+.christmas-time-unit small {
+    color: #e8d79a;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+}
+
+.christmas-countdown-note {
+    margin: 18px 0 0;
+    color: rgba(255, 255, 255, .72);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
 }
 
 .promise-inner {
@@ -915,9 +1134,13 @@ body:not(.admin-page) .promise {
 .service-card:nth-child(4)::before { background: #9bc7bb; }
 
 body:not(.admin-page) .service-card {
+    border-color: #d5dad4;
     background:
+        radial-gradient(circle at 92% 12%, #fff 0 9px, transparent 10px),
+        radial-gradient(circle at 82% 12%, #c8ced4 0 7px, transparent 8px),
         radial-gradient(circle at 100% 0, rgba(223, 233, 215, .62), transparent 170px),
         var(--surface);
+    box-shadow: 0 14px 38px rgba(24, 62, 49, .08);
 }
 
 body:not(.admin-page) .service-card:nth-child(1)::before { background: #6f9c73; }
@@ -968,6 +1191,33 @@ body:not(.admin-page) .pricing-section .section-heading::after {
     content: "";
 }
 
+body:not(.admin-page) .section-heading,
+body:not(.admin-page) .process-section .section-heading,
+body:not(.admin-page) .about-heading,
+body:not(.admin-page) .faq-heading {
+    position: relative;
+}
+
+body:not(.admin-page) .section-heading::before,
+body:not(.admin-page) .process-section .section-heading::before,
+body:not(.admin-page) .about-heading::before,
+body:not(.admin-page) .faq-heading::before {
+    position: absolute;
+    top: -32px;
+    left: 50%;
+    width: 170px;
+    height: 18px;
+    border-top: 4px solid #668b5b;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle at 25px 7px, #a13d44 0 5px, #c75c5f 6px 7px, transparent 8px),
+        radial-gradient(circle at 85px 7px, #d7b85e 0 5px, #efda8f 6px 7px, transparent 8px),
+        radial-gradient(circle at 145px 7px, #c8ced4 0 5px, #ffffff 6px 7px, transparent 8px);
+    content: "";
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+
 body:not(.admin-page) .about-card {
     position: relative;
     overflow: hidden;
@@ -1004,6 +1254,16 @@ body:not(.admin-page) .site-footer::before {
     height: 4px;
     background: linear-gradient(90deg, #a13d44 0 20%, #d7b85e 20% 40%, #6f9c73 40% 60%, #c8ced4 60% 80%, #ffffff 80% 100%);
     content: "";
+}
+
+body:not(.admin-page) .site-footer {
+    background:
+        radial-gradient(circle at 28px 28px, #a13d44 0 4px, transparent 5px),
+        radial-gradient(circle at 68px 28px, #d7b85e 0 4px, transparent 5px),
+        radial-gradient(circle at 108px 28px, #c8ced4 0 4px, transparent 5px),
+        var(--ink);
+    background-repeat: repeat-x, repeat-x, repeat-x, no-repeat;
+    background-size: 140px 100%, 140px 100%, 140px 100%, 100% 100%;
 }
 
 body:not(.admin-page) .contact-intro,
@@ -2320,6 +2580,13 @@ body:not(.admin-page) .pricing-section .quote-builder {
 
 @media (max-width: 700px) {
     .shell { width: min(100% - 40px, 540px); }
+    body:not(.admin-page)::before { display: none; }
+    body:not(.admin-page) .topline::after { width: 38px; height: 38px; right: 8px; bottom: -22px; border-width: 5px; }
+    body:not(.admin-page) .hero::after { width: 150px; height: 90px; opacity: .65; }
+    body:not(.admin-page) .section-heading::before,
+    body:not(.admin-page) .process-section .section-heading::before,
+    body:not(.admin-page) .about-heading::before,
+    body:not(.admin-page) .faq-heading::before { top: -24px; width: 140px; }
     .topline { padding: 9px 14px; font-size: 10px; }
     .nav { min-height: 70px; }
     .brand { width: min(150px, 100%); }
@@ -2327,6 +2594,16 @@ body:not(.admin-page) .pricing-section .quote-builder {
     .contact-intro-copy h1 { font-size: clamp(32px, 8vw, 42px); }
     .hero { padding: 38px 0 46px; }
     .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+    .christmas-countdown { padding: 34px 0; }
+    .christmas-countdown-card { padding: 42px 18px 78px; border-radius: 22px; }
+    .christmas-countdown-copy > p:last-child { max-width: 340px; margin-inline: auto; font-size: 13px; }
+    .christmas-timer { gap: 7px; }
+    .christmas-time-unit { min-height: 76px; border-radius: 12px; }
+    .christmas-time-unit span { font-size: clamp(24px, 7vw, 34px); }
+    .christmas-time-unit small { font-size: 9px; letter-spacing: .08em; }
+    .christmas-tree-left { bottom: 0; left: 8px; width: 52px; }
+    .christmas-gifts { right: 7px; bottom: 0; width: 66px; }
+    .christmas-countdown-note { margin-top: 14px; font-size: 9px; }
     .hero-content { padding: 0; }
     .hero-content::before { display: none; }
     .hero-copy { font-size: 15px; }
@@ -2395,6 +2672,30 @@ body:not(.admin-page) .pricing-section .quote-builder {
     align-items: flex-end;
     gap: 12px;
 }
+
+.chat-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.whatsapp-toggle {
+    display: inline-flex;
+    min-height: 40px;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 0 12px;
+    border-radius: 999px;
+    background: #25d366;
+    box-shadow: var(--shadow);
+    color: #fff;
+    font: 700 11px/1 var(--sans);
+    text-decoration: none;
+}
+
+.whatsapp-toggle:hover { background: #1eae54; }
+.whatsapp-toggle svg { width: 17px; height: 17px; }
 
 .chat-toggle {
     display: inline-flex;
