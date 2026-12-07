@@ -148,7 +148,9 @@ svg { display: block; }
     }
 
     .sparkle,
-    .hero-float-card {
+    .hero-float-card,
+    .christmas-garland span,
+    .christmas-snow span {
         animation: none;
     }
 }
@@ -823,9 +825,12 @@ body:not(.admin-page) .promise {
 .christmas-countdown {
     padding: clamp(42px, 6vw, 72px) 0;
     background:
-        radial-gradient(circle at 12% 50%, rgba(255, 255, 255, .12), transparent 20rem),
-        radial-gradient(circle at 90% 50%, rgba(200, 206, 212, .16), transparent 22rem),
+        linear-gradient(rgba(255, 255, 255, .025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, .025) 1px, transparent 1px),
+        radial-gradient(circle at 12% 40%, rgba(201, 80, 84, .22), transparent 18rem),
+        radial-gradient(circle at 88% 55%, rgba(215, 184, 94, .16), transparent 20rem),
         #183e31;
+    background-size: 48px 48px, 48px 48px, auto, auto, auto;
 }
 
 .christmas-countdown-card {
@@ -833,16 +838,30 @@ body:not(.admin-page) .promise {
     display: grid;
     justify-items: center;
     overflow: hidden;
-    padding: clamp(38px, 5vw, 60px) clamp(22px, 5vw, 64px) 30px;
-    border: 1px solid rgba(255, 255, 255, .3);
+    padding: clamp(44px, 5vw, 66px) clamp(22px, 5vw, 64px) 32px;
+    border: 1px solid rgba(232, 215, 154, .72);
     border-radius: 28px;
     background:
-        radial-gradient(circle at 50% 0, rgba(255, 255, 255, .15), transparent 25rem),
-        linear-gradient(135deg, #214b39, #15372e 72%, #263e3a);
-    box-shadow: 0 24px 60px rgba(13, 39, 31, .26), inset 0 0 0 5px rgba(255, 255, 255, .035);
+        radial-gradient(circle at 50% 0, rgba(255, 255, 255, .19), transparent 25rem),
+        radial-gradient(circle at 8% 90%, rgba(201, 80, 84, .2), transparent 14rem),
+        linear-gradient(135deg, #244f3c, #15372e 68%, #213d36);
+    box-shadow: 0 26px 70px rgba(13, 39, 31, .38), inset 0 0 0 6px rgba(232, 215, 154, .06);
     color: #fff;
     text-align: center;
 }
+
+.christmas-countdown-card::before,
+.christmas-countdown-card::after {
+    position: absolute;
+    width: 170px;
+    height: 170px;
+    border: 1px solid rgba(232, 215, 154, .18);
+    border-radius: 50%;
+    content: "";
+}
+
+.christmas-countdown-card::before { top: -112px; left: -88px; }
+.christmas-countdown-card::after { right: -104px; bottom: -118px; }
 
 .christmas-garland {
     position: absolute;
@@ -879,6 +898,78 @@ body:not(.admin-page) .promise {
 
 .christmas-garland span:nth-child(2n) { background: #e2c76f; }
 .christmas-garland span:nth-child(3n) { background: #c8ced4; }
+
+.christmas-garland span:nth-child(odd) {
+    animation: christmas-light-pulse 2.4s ease-in-out infinite alternate;
+}
+
+.christmas-garland span:nth-child(even) {
+    animation: christmas-light-pulse 2.4s 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes christmas-light-pulse {
+    from { filter: brightness(.72); box-shadow: 0 0 5px rgba(255, 236, 180, .25); }
+    to { filter: brightness(1.18); box-shadow: 0 0 17px rgba(255, 236, 180, .72); }
+}
+
+.christmas-snow {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.christmas-snow span {
+    position: absolute;
+    top: -12px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .82);
+    box-shadow: 18px 38px rgba(255, 255, 255, .42), 52px 18px rgba(255, 255, 255, .58);
+    animation: christmas-snow-fall 8s linear infinite;
+}
+
+.christmas-snow span:nth-child(1) { left: 8%; animation-duration: 9s; }
+.christmas-snow span:nth-child(2) { left: 24%; animation-duration: 11s; animation-delay: -4s; }
+.christmas-snow span:nth-child(3) { left: 43%; animation-duration: 7s; animation-delay: -2s; }
+.christmas-snow span:nth-child(4) { left: 61%; animation-duration: 10s; animation-delay: -6s; }
+.christmas-snow span:nth-child(5) { left: 78%; animation-duration: 8s; animation-delay: -3s; }
+.christmas-snow span:nth-child(6) { left: 92%; animation-duration: 12s; animation-delay: -7s; }
+
+@keyframes christmas-snow-fall {
+    0% { transform: translate3d(0, -20px, 0); opacity: 0; }
+    12% { opacity: .9; }
+    100% { transform: translate3d(28px, 390px, 0); opacity: 0; }
+}
+
+.christmas-ribbon {
+    position: absolute;
+    z-index: 0;
+    bottom: 14px;
+    width: 92px;
+    height: 92px;
+    border: 10px solid rgba(201, 80, 84, .22);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.christmas-ribbon::before,
+.christmas-ribbon::after {
+    position: absolute;
+    bottom: -34px;
+    width: 30px;
+    height: 44px;
+    background: rgba(201, 80, 84, .28);
+    content: "";
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.christmas-ribbon-left { left: 28px; }
+.christmas-ribbon-right { right: 28px; transform: scaleX(-1); }
+.christmas-ribbon::before { left: 2px; }
+.christmas-ribbon::after { right: 2px; }
 
 .christmas-tree,
 .christmas-gifts {
@@ -955,9 +1046,9 @@ body:not(.admin-page) .promise {
     min-height: 92px;
     align-content: center;
     gap: 5px;
-    border: 1px solid rgba(255, 255, 255, .32);
+    border: 1px solid rgba(232, 215, 154, .48);
     border-radius: 16px;
-    background: linear-gradient(145deg, rgba(255, 255, 255, .15), rgba(255, 255, 255, .07));
+    background: linear-gradient(145deg, rgba(255, 255, 255, .17), rgba(255, 255, 255, .055));
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), 0 8px 18px rgba(0, 0, 0, .1);
     backdrop-filter: blur(5px);
 }
@@ -984,6 +1075,40 @@ body:not(.admin-page) .promise {
     font-weight: 700;
     letter-spacing: .12em;
     text-transform: uppercase;
+}
+
+.christmas-countdown-action {
+    position: relative;
+    z-index: 2;
+    display: inline-flex;
+    min-height: 46px;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    margin-top: 18px;
+    padding: 0 18px;
+    border: 1px solid #f1df9e;
+    border-radius: 12px;
+    background: #e8d79a;
+    color: #183e31;
+    box-shadow: 0 12px 24px rgba(0, 0, 0, .16);
+    font-size: 12px;
+    font-weight: 800;
+    transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+}
+
+.christmas-countdown-action span {
+    transition: transform .2s ease;
+}
+
+.christmas-countdown-action:hover {
+    transform: translateY(-3px);
+    background: #fff1b4;
+    box-shadow: 0 16px 28px rgba(0, 0, 0, .2);
+}
+
+.christmas-countdown-action:hover span {
+    transform: translateX(4px);
 }
 
 .promise-inner {
@@ -2646,6 +2771,9 @@ body:not(.admin-page) .pricing-section .quote-builder {
     .christmas-tree-left { bottom: 0; left: 8px; width: 52px; }
     .christmas-gifts { right: 7px; bottom: 0; width: 66px; }
     .christmas-countdown-note { margin-top: 14px; font-size: 9px; }
+    .christmas-countdown-action { width: 100%; margin-top: 14px; }
+    .christmas-ribbon { display: none; }
+    .christmas-snow span:nth-child(n+5) { display: none; }
     .hero-content { padding: 0; }
     .hero-content::before { display: none; }
     .hero-copy { font-size: 15px; }
