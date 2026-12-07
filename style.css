@@ -146,6 +146,11 @@ svg { display: block; }
         transform: none;
         transition: none;
     }
+
+    .sparkle,
+    .hero-float-card {
+        animation: none;
+    }
 }
 
 .shell {
@@ -496,6 +501,12 @@ body:not(.admin-page) .hero-grid {
 body:not(.admin-page) .hero-photo {
     outline: 1px solid var(--silver);
     outline-offset: 3px;
+    transition: transform .55s cubic-bezier(.22, 1, .36, 1), box-shadow .55s ease;
+}
+
+body:not(.admin-page) .hero-visual:hover .hero-photo {
+    transform: translateY(-5px) rotate(.35deg);
+    box-shadow: 0 32px 72px rgba(14, 56, 52, .22);
 }
 
 .hero-grid {
@@ -595,6 +606,19 @@ body:not(.admin-page) .contact-enquiry-copy h2 em {
     transition: transform .2s ease, box-shadow .2s ease, background .2s ease, color .2s ease;
 }
 
+body:not(.admin-page) .button-primary {
+    box-shadow: 0 12px 24px rgba(24, 62, 49, .16);
+}
+
+body:not(.admin-page) .button-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 30px rgba(24, 62, 49, .22);
+}
+
+body:not(.admin-page) .button-secondary:hover {
+    transform: translateY(-3px);
+}
+
 .button-primary { border-color: var(--mint); background: var(--mint); color: var(--ink); }
 .button-primary span { transition: transform .2s ease; }
 .button-primary:hover span { transform: translateX(4px); }
@@ -620,6 +644,11 @@ body:not(.admin-page) .contact-enquiry-copy h2 em {
     font-size: 11px;
     font-weight: 700;
     backdrop-filter: blur(4px);
+}
+
+.hero-badges span:first-child {
+    border-color: rgba(161, 61, 68, .14);
+    background: rgba(255, 246, 229, .92);
 }
 
 .hero-badges svg { width: 14px; height: 14px; }
@@ -713,6 +742,13 @@ body:not(.admin-page) .contact-enquiry-copy h2 em {
     width: 36px;
     height: 36px;
     color: var(--mint);
+    filter: drop-shadow(0 8px 12px rgba(168, 237, 207, .5));
+    animation: sparkle-float 3.8s ease-in-out infinite;
+}
+
+@keyframes sparkle-float {
+    0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+    50% { transform: translateY(-9px) rotate(12deg) scale(1.08); }
 }
 
 .hero-float-card {
@@ -730,6 +766,12 @@ body:not(.admin-page) .contact-enquiry-copy h2 em {
     background: rgba(255, 255, 255, .94);
     box-shadow: 0 14px 36px rgba(14, 56, 52, .13);
     backdrop-filter: blur(8px);
+    animation: float-card-drift 4.6s ease-in-out infinite;
+}
+
+@keyframes float-card-drift {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-7px); }
 }
 
 .hero-float-card .float-icon svg { width: 18px; height: 18px; }

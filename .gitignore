@@ -3,3 +3,5 @@ node_modules/
 .env
 .env.*
 !.env.example
+package-lock (2).zip
+package-lock (2).zip
